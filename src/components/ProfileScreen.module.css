@@ -204,6 +204,7 @@
   height: 100px;
   margin: 0 auto 28px;
   animation: avatarFloat 4s ease-in-out infinite;
+  cursor: pointer;
 }
 
 @keyframes avatarFloat {
@@ -250,6 +251,20 @@
   transform: translate(-3px, -2px);
   z-index: 1;
   box-shadow: 0 0 20px rgba(0, 229, 255, 0.1);
+}
+
+.avatarChangeHint {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: rgba(198, 244, 50, 0.35);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: color 150ms;
+}
+
+.avatarChangeHint:hover {
+  color: rgba(198, 244, 50, 0.7);
 }
 
 .nickname {

@@ -1,13 +1,25 @@
+import { useState } from 'react';
 import { useHistory } from '../hooks/useHistory';
 import { useStreak, BADGES } from '../hooks/useStreak';
 import type { UserProfile } from '../hooks/useUser';
+import { FRAME_STYLES } from '../hooks/useShop';
 import { ARCHETYPE_IMAGES } from '../config/archetypes';
 import styles from './ProfileScreen.module.css';
+import AvatarPicker from './AvatarPicker';
+import ShopModal from './ShopModal';
 
 interface Props {
   user: UserProfile;
   onBack: () => void;
   onLogout: () => void;
+  totalXP: number;
+  onSpendXP: (n: number) => boolean;
+  owned: string[];
+  activeFrame: string | null;
+  onBuyItem: (id: string) => void;
+  onEquipFrame: (id: string | null) => void;
+  isOwned: (id: string) => boolean;
+  onUpdateAvatar: (emoji: string) => void;
 }
 
 function formatDate(ts: number): string {
@@ -43,9 +55,15 @@ const BADGE_RARITY: Record<string, 'common' | 'rare' | 'epic' | 'legendary'> = {
 
 const WEEK_DAYS = ['ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ', 'ВС'];
 
-export default function ProfileScreen({ user, onBack, onLogout }: Props) {
+export default function ProfileScreen({
+  user, onBack, onLogout,
+  totalXP, owned, activeFrame,
+  onBuyItem, onEquipFrame, isOwned, onUpdateAvatar,
+}: Props) {
   const { entries } = useHistory();
-  const { streak, totalXP, earnedBadges } = useStreak();
+  const { streak, earnedBadges } = useStreak();
+  const [avatarPickerOpen, setAvatarPickerOpen] = useState(false);
+  const [shopOpen, setShopOpen] = useState(false);
   const { level, progress } = xpLevel(totalXP);
 
   // streak week dots: last 7 days
@@ -101,10 +119,23 @@ export default function ProfileScreen({ user, onBack, onLogout }: Props) {
         <div className={styles.heroCornerBL} aria-hidden>L</div>
         <div className={styles.heroCornerBR} aria-hidden>⌐</div>
 
-        <div className={styles.avatarWrap}>
-          <div className={styles.avatarLayer3}>{user.nickname[0].toUpperCase()}</div>
-          <div className={styles.avatarLayer2}>{user.nickname[0].toUpperCase()}</div>
-          <div className={styles.avatarLayer1}>{user.nickname[0].toUpperCase()}</div>
+        <div
+          className={styles.avatarWrap}
+          style={activeFrame && FRAME_STYLES[activeFrame] ? FRAME_STYLES[activeFrame] : undefined}
+          onClick={() => setAvatarPickerOpen(true)}
+          role="button"
+          tabIndex={0}
+          onKeyDown={e => e.key === 'Enter' && setAvatarPickerOpen(true)}
+        >
+          <div className={styles.avatarLayer3}>{user.avatarEmoji ?? user.nickname[0].toUpperCase()}</div>
+          <div className={styles.avatarLayer2}>{user.avatarEmoji ?? user.nickname[0].toUpperCase()}</div>
+          <div className={styles.avatarLayer1}>{user.avatarEmoji ?? user.nickname[0].toUpperCase()}</div>
+        </div>
+        <div
+          className={styles.avatarChangeHint}
+          onClick={() => setAvatarPickerOpen(true)}
+        >
+          [ СМЕНИТЬ АВАТАР ]
         </div>
 
         <h1 className={styles.nickname}>{user.nickname}</h1>
@@ -255,14 +286,34 @@ export default function ProfileScreen({ user, onBack, onLogout }: Props) {
       </section>
 
       {/* ── footer actions ── */}
+      {avatarPickerOpen && (
+        <AvatarPicker
+          currentEmoji={user.avatarEmoji}
+          onSelect={(e) => { onUpdateAvatar(e); setAvatarPickerOpen(false); }}
+          onClose={() => setAvatarPickerOpen(false)}
+        />
+      )}
+      {shopOpen && (
+        <ShopModal
+          totalXP={totalXP}
+          owned={owned}
+          activeFrame={activeFrame}
+          onBuy={onBuyItem}
+          onEquip={onEquipFrame}
+          isOwned={isOwned}
+          onClose={() => setShopOpen(false)}
+        />
+      )}
+
       <footer className={styles.footer}>
         <div className={styles.footerActions}>
-          <button className={styles.iconBtn} title="Настройки" aria-label="Настройки">
+          <button className={styles.iconBtn} title="Магазин" aria-label="Магазин" onClick={() => setShopOpen(true)}>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <circle cx="12" cy="12" r="3" />
-              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
             </svg>
-            <span>НАСТРОЙКИ</span>
+            <span>МАГАЗИН</span>
           </button>
           <button className={styles.iconBtn} title="Поделиться" aria-label="Поделиться">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">

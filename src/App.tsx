@@ -6,6 +6,7 @@ import { useUser } from './hooks/useUser';
 import { useStreak } from './hooks/useStreak';
 import type { BadgeId, BadgeDef } from './hooks/useStreak';
 import { BADGES } from './hooks/useStreak';
+import { useShop, FRAME_STYLES } from './hooks/useShop';
 import type { ArchetypeResponse, QuestResponse, ViewMode, HistoryEntry } from './types';
 import type { MirrorPhase } from './components/Mirror';
 import Mirror from './components/Mirror';
@@ -20,6 +21,7 @@ import HistoryTimeline from './components/HistoryTimeline';
 import OnboardingScreen from './components/OnboardingScreen';
 import ProfileScreen from './components/ProfileScreen';
 import XPPopup from './components/XPPopup';
+import ShopModal from './components/ShopModal';
 import type { PopupItem } from './components/XPPopup';
 import styles from './App.module.css';
 
@@ -38,8 +40,10 @@ export default function App() {
   const sessionId = useMemo(() =>
     Math.floor(Math.random() * 0xFFFF).toString(16).toUpperCase().padStart(4, '0'),
   []);
-  const { user, setNickname, clearUser } = useUser();
-  const { streak, totalXP, earnedBadges, addXP, earnBadge, recordVictory, incrementChatMessages } = useStreak();
+  const { user, setNickname, clearUser, updateAvatar } = useUser();
+  const { streak, totalXP, earnedBadges, addXP, earnBadge, recordVictory, incrementChatMessages, spendXP } = useStreak();
+  const { owned, activeFrame, buyItem, equipFrame, isOwned } = useShop(spendXP);
+  const [shopOpen, setShopOpen] = useState(false);
   const [xpPopup, setXpPopup] = useState<PopupItem | null>(null);
 
   const showBadgePopup = useCallback((badgeId: BadgeId, delayMs = 0) => {
@@ -342,8 +346,9 @@ export default function App() {
             className={styles.avatar}
             onClick={handleOpenProfile}
             title={user.nickname}
+            style={activeFrame && FRAME_STYLES[activeFrame] ? FRAME_STYLES[activeFrame] : undefined}
           >
-            {user.nickname[0].toUpperCase()}
+            {user.avatarEmoji ?? user.nickname[0].toUpperCase()}
           </button>
         </div>
       </header>
@@ -353,6 +358,14 @@ export default function App() {
           user={user}
           onBack={handleCloseProfile}
           onLogout={handleLogout}
+          totalXP={totalXP}
+          onSpendXP={spendXP}
+          owned={owned}
+          activeFrame={activeFrame}
+          onBuyItem={buyItem}
+          onEquipFrame={equipFrame}
+          isOwned={isOwned}
+          onUpdateAvatar={updateAvatar}
         />
       ) : viewMode === 'hero' ? (
         <>
@@ -518,6 +531,18 @@ export default function App() {
           <span>MIRROR © 2026</span>
           <span>mistral la plateforme</span>
         </footer>
+      )}
+
+      {shopOpen && (
+        <ShopModal
+          totalXP={totalXP}
+          owned={owned}
+          activeFrame={activeFrame}
+          onBuy={buyItem}
+          onEquip={equipFrame}
+          isOwned={isOwned}
+          onClose={() => setShopOpen(false)}
+        />
       )}
 
     </div>

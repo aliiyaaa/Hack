@@ -1,0 +1,94 @@
+@keyframes avatarFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(8, 8, 10, 0.75);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal {
+  background: #0d0d10;
+  border: 1px solid rgba(198, 244, 50, 0.25);
+  padding: 24px;
+  width: 380px;
+  animation: avatarFadeIn 200ms ease both;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.title {
+  color: #C6F432;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.closeBtn {
+  background: transparent;
+  border: 1px solid rgba(198, 244, 50, 0.2);
+  color: #C6F432;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 150ms, background 150ms;
+}
+
+.closeBtn:hover {
+  border-color: #C6F432;
+  background: rgba(198, 244, 50, 0.08);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.cell {
+  width: 52px;
+  height: 52px;
+  background: transparent;
+  border: 1px solid rgba(198, 244, 50, 0.15);
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 150ms, transform 150ms, background 150ms;
+  line-height: 1;
+}
+
+.cell:hover {
+  border-color: #C6F432;
+  transform: scale(1.1);
+}
+
+.cell.active {
+  border: 2px solid #C6F432;
+  background: rgba(198, 244, 50, 0.1);
+}

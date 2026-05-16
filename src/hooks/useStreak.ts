@@ -125,6 +125,15 @@ export function useStreak() {
     return newlyEarned;
   }, [earnBadge]);
 
+  const spendXP = useCallback((amount: number): boolean => {
+    const current = load();
+    if (current.totalXP < amount) return false;
+    const updated: StreakState = { ...current, totalXP: current.totalXP - amount };
+    save(updated);
+    setState(updated);
+    return true;
+  }, []);
+
   const incrementChatMessages = useCallback((): BadgeId | null => {
     const current = load();
     const next = current.chatMessages + 1;
@@ -141,6 +150,7 @@ export function useStreak() {
     totalXP: state.totalXP,
     earnedBadges: state.earnedBadges,
     addXP,
+    spendXP,
     earnBadge,
     recordVictory,
     incrementChatMessages,

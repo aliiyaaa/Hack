@@ -5,6 +5,7 @@ const KEY = 'mirror_user_v1';
 export interface UserProfile {
   nickname: string;
   createdAt: number;
+  avatarEmoji?: string;
 }
 
 function load(): UserProfile | null {
@@ -31,5 +32,13 @@ export function useUser() {
     setUser(null);
   }, []);
 
-  return { user, setNickname, clearUser };
+  const updateAvatar = useCallback((emoji: string) => {
+    const current = load();
+    if (!current) return;
+    const updated: UserProfile = { ...current, avatarEmoji: emoji };
+    localStorage.setItem(KEY, JSON.stringify(updated));
+    setUser(updated);
+  }, []);
+
+  return { user, setNickname, clearUser, updateAvatar };
 }

@@ -1,0 +1,213 @@
+@keyframes shopSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(8, 8, 10, 0.8);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal {
+  background: #0d0d10;
+  border: 1px solid rgba(198, 244, 50, 0.25);
+  width: 100%;
+  max-width: 520px;
+  max-height: 85vh;
+  overflow-y: auto;
+  animation: shopSlideUp 250ms ease both;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.modal::-webkit-scrollbar {
+  width: 4px;
+}
+.modal::-webkit-scrollbar-track {
+  background: #08080a;
+}
+.modal::-webkit-scrollbar-thumb {
+  background: rgba(198, 244, 50, 0.3);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(198, 244, 50, 0.12);
+  position: sticky;
+  top: 0;
+  background: #0d0d10;
+  z-index: 1;
+}
+
+.title {
+  color: #e0e0e0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.xpBadge {
+  color: #C6F432;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.closeBtn {
+  background: transparent;
+  border: 1px solid rgba(198, 244, 50, 0.2);
+  color: #C6F432;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 150ms, background 150ms;
+}
+
+.closeBtn:hover {
+  border-color: #C6F432;
+  background: rgba(198, 244, 50, 0.08);
+}
+
+.section {
+  padding: 20px 24px;
+}
+
+.section + .section {
+  border-top: 1px solid rgba(198, 244, 50, 0.08);
+}
+
+.sectionTitle {
+  color: rgba(198, 244, 50, 0.6);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin-bottom: 14px;
+}
+
+.itemList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(198, 244, 50, 0.1);
+  background: rgba(255, 255, 255, 0.02);
+  transition: border-color 150ms;
+}
+
+.card:hover {
+  border-color: rgba(198, 244, 50, 0.25);
+}
+
+.card.owned {
+  border-color: rgba(198, 244, 50, 0.2);
+  background: rgba(198, 244, 50, 0.03);
+}
+
+.itemIcon {
+  font-size: 32px;
+  line-height: 1;
+  flex-shrink: 0;
+  width: 40px;
+  text-align: center;
+}
+
+.itemInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.itemName {
+  color: #e0e0e0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.itemDesc {
+  color: rgba(224, 224, 224, 0.4);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.itemRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.price {
+  color: rgba(198, 244, 50, 0.7);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.actionBtn {
+  background: transparent;
+  border: 1px solid rgba(198, 244, 50, 0.35);
+  color: #C6F432;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transition: border-color 150ms, background 150ms;
+}
+
+.actionBtn:hover:not(:disabled) {
+  border-color: #C6F432;
+  background: rgba(198, 244, 50, 0.08);
+}
+
+.actionBtn:disabled {
+  cursor: not-allowed;
+}
+
+.actionBtn.equipped {
+  border-color: #C6F432;
+  background: rgba(198, 244, 50, 0.1);
+}
+
+.activeLabel {
+  color: rgba(198, 244, 50, 0.5);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
