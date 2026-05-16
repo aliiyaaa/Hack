@@ -1,0 +1,31 @@
+.flow {
+  position: relative;
+  min-height: 100vh;
+}
+
+.wave {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: #c8ff00;
+  pointer-events: none;
+  clip-path: circle(0px at 50% 88%);
+}
+
+.waveExpanding {
+  animation: waveExpand 0.5s cubic-bezier(0.4, 0, 0.8, 1) forwards;
+}
+
+.waveShrinking {
+  animation: waveShrink 0.44s cubic-bezier(0.2, 0, 0.6, 1) forwards;
+}
+
+@keyframes waveExpand {
+  from { clip-path: circle(0px at 50% 88%); }
+  to   { clip-path: circle(200vmax at 50% 88%); }
+}
+
+@keyframes waveShrink {
+  from { clip-path: circle(200vmax at 50% 50%); }
+  to   { clip-path: circle(0px at 50% 50%); }
+}

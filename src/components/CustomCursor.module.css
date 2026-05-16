@@ -1,0 +1,59 @@
+.dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform;
+  transition: width 0.15s, height 0.15s, opacity 0.15s;
+}
+
+.dot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--acid);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  box-shadow: 0 0 6px rgba(198, 244, 50, 0.7);
+  transition: transform 0.1s;
+}
+
+.dotHover::before {
+  transform: scale(1.6);
+  box-shadow: 0 0 12px rgba(198, 244, 50, 0.9);
+}
+
+.ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  pointer-events: none;
+  z-index: 9998;
+  will-change: transform;
+}
+
+.ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(198, 244, 50, 0.4);
+  border-radius: 0;
+  transition: border-color 0.2s, transform 0.2s;
+  /* cross shape (+ rotated 45deg = ×) */
+  clip-path: polygon(
+    45% 0%, 55% 0%, 55% 45%, 100% 45%,
+    100% 55%, 55% 55%, 55% 100%, 45% 100%,
+    45% 55%, 0% 55%, 0% 45%, 45% 45%
+  );
+  background: rgba(198, 244, 50, 0.15);
+}
+
+.ringHover::before {
+  border-color: rgba(198, 244, 50, 0.8);
+  background: rgba(198, 244, 50, 0.1);
+  transform: scale(1.4) rotate(45deg);
+}

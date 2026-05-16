@@ -1,0 +1,340 @@
+/* ── Root ──────────────────────────────────────────────────────────────────── */
+
+.root {
+  padding: 48px 0 80px;
+  width: 100%;
+  max-width: 860px;
+  border-top: 1px solid var(--line);
+}
+
+.tag {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--acid);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.tag::before {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 1px;
+  background: var(--acid);
+  flex-shrink: 0;
+}
+
+/* ── Accordion ─────────────────────────────────────────────────────────────── */
+
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ── Card ──────────────────────────────────────────────────────────────────── */
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.cardOpen {
+  border-color: var(--line-2);
+}
+
+/* ── Card header (accordion trigger) ──────────────────────────────────────── */
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 18px 22px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s;
+}
+
+.cardHead:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.cardNum {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--acid);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.cardTitle {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  flex: 1;
+}
+
+.cardChev {
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--ink-faint);
+  flex-shrink: 0;
+  transition: transform 0.3s, color 0.2s, border-color 0.2s;
+}
+
+.cardChev svg {
+  width: 11px;
+  height: 11px;
+}
+
+.cardChevOpen {
+  transform: rotate(180deg);
+  color: var(--acid);
+  border-color: rgba(200, 255, 0, 0.35);
+}
+
+/* ── Card body (collapsible) ──────────────────────────────────────────────── */
+
+.cardBody {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cardBodyOpen {
+  max-height: 4000px;
+}
+
+/* ── Sections grid ─────────────────────────────────────────────────────────── */
+
+.sections {
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+
+.section {
+  display: grid;
+  grid-template-columns: 108px 1fr;
+  gap: 0;
+  border-bottom: 1px solid var(--line);
+  min-height: 0;
+}
+
+.section:last-child {
+  border-bottom: none;
+}
+
+/* ── Section label ─────────────────────────────────────────────────────────── */
+
+.sectionLabel {
+  font-family: var(--f-mono);
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 14px 16px 14px 22px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  align-items: flex-start;
+  padding-top: 16px;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* label colour variants */
+.labelRole     { color: var(--acid); }
+.labelContext  { color: var(--ink-dim); }
+.labelTask     { color: var(--acid); opacity: 0.65; }
+.labelData     { color: #ffb400; }
+.labelRestrict { color: var(--danger); opacity: 0.65; }
+.labelFormat   { color: #8b5cf6; }
+
+/* ── Section content ───────────────────────────────────────────────────────── */
+
+.sectionContent {
+  padding: 14px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ── Text block ────────────────────────────────────────────────────────────── */
+
+.textBlock {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--ink-dim);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ── JSON block ────────────────────────────────────────────────────────────── */
+
+.jsonBlock {
+  margin: 0;
+  padding: 12px 16px;
+  background: #0a0a0f;
+  border-left: 2px solid var(--acid);
+  border-radius: 0 6px 6px 0;
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  line-height: 1.65;
+  color: var(--ink-dim);
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.jsonBlock code {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* ── Variable highlight ────────────────────────────────────────────────────── */
+
+.varMark {
+  background: rgba(200, 255, 0, 0.12);
+  color: var(--acid);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-weight: 600;
+  font-style: normal;
+}
+
+/* ── Last prompt section ───────────────────────────────────────────────────── */
+
+.lastWrap {
+  margin-top: 28px;
+}
+
+.lastToggle {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 18px 22px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.2s, background 0.15s;
+}
+
+.lastToggle:hover {
+  border-color: var(--line-2);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.lastToggleOpen {
+  border-color: var(--line-2);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.lastLabel {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  flex-shrink: 0;
+}
+
+.lastTitle {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  flex: 1;
+}
+
+.lastChev {
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--ink-faint);
+  flex-shrink: 0;
+  transition: transform 0.3s, color 0.2s, border-color 0.2s;
+}
+
+.lastChev svg {
+  width: 11px;
+  height: 11px;
+}
+
+.lastChevOpen {
+  transform: rotate(180deg);
+  color: var(--ink-dim);
+  border-color: var(--line-2);
+}
+
+.lastBody {
+  background: var(--bg-card);
+  border: 1px solid var(--line-2);
+  border-top: none;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+  padding: 20px 22px;
+}
+
+.lastText {
+  margin: 0;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--ink-dim);
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+}
+
+/* ── Responsive ────────────────────────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .root {
+    padding: 48px 16px;
+  }
+
+  .section {
+    grid-template-columns: 1fr;
+  }
+
+  .sectionLabel {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    padding: 10px 16px;
+    padding-top: 12px;
+  }
+
+  .sectionContent {
+    padding: 12px 16px;
+  }
+
+  .cardHead {
+    padding: 16px;
+  }
+}

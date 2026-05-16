@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Environment variables (contains API keys!)
+.env
+.env.local
+.env.*.local
+
+# Build output
+dist/
+
+# Misc
+.DS_Store
+*.log

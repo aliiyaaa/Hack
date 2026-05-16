@@ -1,0 +1,245 @@
+.mirror {
+  position: relative;
+  width: min(480px, 60vw);
+  aspect-ratio: 3 / 4;
+  opacity: 0.8;
+}
+
+.small {
+  width: 160px;
+  aspect-ratio: 1 / 1.1;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── base mirror surfaces ── */
+.mirrorBase {
+  position: absolute;
+  inset: 0;
+  opacity: 1;
+  transition: opacity 0.35s ease;
+}
+
+.glass {
+  position: absolute;
+  inset: 7%;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 35% 28%, rgba(255,255,255,0.55) 0%, rgba(220,255,220,0.22) 18%, transparent 42%),
+    radial-gradient(ellipse at 65% 72%, rgba(200,255,0,0.18) 0%, transparent 38%),
+    radial-gradient(ellipse at 50% 50%, rgba(180,220,180,0.28) 0%, rgba(30,40,20,0.88) 55%, rgba(6,6,6,0.97) 80%);
+  box-shadow:
+    inset 0 0 40px 4px rgba(200,255,0,0.22),
+    inset 0 0 120px 16px rgba(0,0,0,0.55),
+    inset 0 -30px 60px rgba(200,255,0,0.08),
+    0 0 120px 24px rgba(200,255,0,0.14),
+    0 0 200px 40px rgba(200,255,0,0.06);
+  filter: blur(0.3px);
+  animation: mirror-pulse 5s ease-in-out infinite;
+}
+
+.rim {
+  position: absolute;
+  inset: 7%;
+  border-radius: 50%;
+  border: 2px solid rgba(200,255,0,0.45);
+  box-shadow:
+    0 0 0 1px rgba(200,255,0,0.12),
+    0 0 30px rgba(200,255,0,0.25),
+    0 0 80px rgba(200,255,0,0.12),
+    inset 0 0 20px rgba(200,255,0,0.08);
+  animation: mirror-rim 5s ease-in-out infinite;
+}
+
+.rim::after {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  border: 1px dashed rgba(200,255,0,0.1);
+  animation: spin 60s linear infinite;
+}
+
+.core {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  width: 60%;
+  height: 32%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0.65) 0%, rgba(220,255,180,0.35) 30%, rgba(200,255,0,0.12) 55%, transparent 75%);
+  filter: blur(22px);
+  mix-blend-mode: screen;
+  animation: mirror-core 3.8s ease-in-out infinite;
+}
+
+/* ── shatter shards ── */
+.shards {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.shard {
+  position: absolute;
+  inset: 7%;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 35% 28%, rgba(255,255,255,0.5) 0%, rgba(220,255,180,0.2) 20%, transparent 45%),
+    radial-gradient(ellipse at 50% 36%, rgba(200,255,0,0.38) 0%, rgba(200,255,0,0.14) 22%, rgba(14,14,14,0.95) 52%, #080808 78%);
+  clip-path: var(--clip);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* flash overlay fires at moment of shatter */
+.mirror::after {
+  content: '';
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 36%, rgba(200,255,0,0.95) 0%, rgba(200,255,0,0.5) 30%, transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ── phase: shattering ── */
+.shattering .mirrorBase {
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.shattering::after {
+  animation: mirrorFlash 0.45s ease both;
+}
+
+.shattering .shard {
+  animation: shatterOut 0.75s var(--delay) cubic-bezier(0.6, 0, 0.8, 0.4) both;
+}
+
+/* ── phase: loading ── */
+.loading .mirrorBase {
+  opacity: 0;
+}
+
+.loading .glass {
+  animation-duration: 0.55s;
+  background: radial-gradient(circle at 50% 36%, rgba(200,255,0,0.04) 0%, rgba(200,255,0,0.02) 30%, rgba(10,10,10,0.98) 60%, #060606 80%);
+  filter: blur(0.3px);
+}
+
+.loading .rim {
+  animation-duration: 0.55s;
+  border-color: rgba(200,255,0,0.08);
+  box-shadow: 0 0 0 1px rgba(200,255,0,0.02), 0 0 20px rgba(200,255,0,0.05);
+}
+
+.loading .core { animation-duration: 0.4s; opacity: 0.3; }
+
+/* loading scan pulse on canvas area */
+.loading .shards::after {
+  content: '';
+  position: absolute;
+  left: 7%; right: 7%;
+  top: 7%; bottom: 7%;
+  border-radius: 50%;
+  border: 1px solid rgba(200,255,0,0.12);
+  animation: loadingScan 1.4s ease-in-out infinite;
+  opacity: 0;
+}
+
+/* ── phase: rebuilding ── */
+.rebuilding .shard {
+  animation: rebuildIn 0.95s var(--delay) cubic-bezier(0.15, 0.85, 0.3, 1.25) both;
+}
+
+.rebuilding .mirrorBase {
+  animation: mirrorReveal 0.6s 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.rebuilding::after {
+  animation: mirrorFlash 0.4s 0.85s ease both;
+}
+
+/* ── keyframes ── */
+@keyframes mirrorFlash {
+  0%   { opacity: 0; }
+  18%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes shatterOut {
+  0%   { opacity: 1; transform: translate(0,0) rotate(0deg) scale(1);    filter: blur(0px) brightness(1); }
+  8%   { opacity: 1; transform: translate(0,0) rotate(0deg) scale(1.08); filter: blur(0px) brightness(2.2); }
+  100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.25); filter: blur(10px) brightness(0.2); }
+}
+
+@keyframes rebuildIn {
+  0%   { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.2); filter: blur(10px); }
+  50%  { opacity: 0.7; filter: blur(2px); }
+  75%  { opacity: 1; filter: blur(0px);
+         transform: translate(calc(var(--tx) * -0.06), calc(var(--ty) * -0.06)) rotate(calc(var(--rot) * -0.06)) scale(1.04); }
+  100% { opacity: 1; transform: translate(0,0) rotate(0deg) scale(1); filter: blur(0px); }
+}
+
+@keyframes mirrorReveal {
+  0%   { opacity: 0; transform: scale(0.94); filter: blur(4px); }
+  60%  { opacity: 0.9; }
+  100% { opacity: 1; transform: scale(1); filter: blur(0px); }
+}
+
+@keyframes loadingScan {
+  0%   { opacity: 0; transform: scale(0.9); }
+  50%  { opacity: 1; transform: scale(1.15); }
+  100% { opacity: 0; transform: scale(1.4); }
+}
+
+/* ── orbital particles ── */
+.orbits {
+  position: absolute;
+  inset: 7%;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--orbit-size, 2.5px);
+  height: var(--orbit-size, 2.5px);
+  border-radius: 50%;
+  background: rgba(198, 244, 50, 0.75);
+  box-shadow: 0 0 6px rgba(198, 244, 50, 0.5);
+  margin-left: calc(var(--orbit-size, 2.5px) / -2);
+  margin-top: calc(var(--orbit-size, 2.5px) / -2);
+  animation: orbitSpin var(--orbit-speed, 20s) linear infinite;
+}
+
+@keyframes orbitSpin {
+  from { transform: rotate(0deg) translateX(var(--orbit-r, 58%)) rotate(0deg); }
+  to   { transform: rotate(360deg) translateX(var(--orbit-r, 58%)) rotate(-360deg); }
+}
+
+/* ── idle animations ── */
+@keyframes mirror-pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.025); }
+}
+
+@keyframes mirror-rim {
+  0%, 100% { opacity: 0.85; box-shadow: 0 0 0 1px rgba(200,255,0,0.05), 0 0 50px rgba(200,255,0,0.12); }
+  50%       { opacity: 1;    box-shadow: 0 0 0 1px rgba(200,255,0,0.14), 0 0 100px rgba(200,255,0,0.28); }
+}
+
+@keyframes mirror-core {
+  0%, 100% { opacity: 0.6; transform: translate(-50%,-50%) scale(1); }
+  50%       { opacity: 0.9; transform: translate(-50%,-50%) scale(1.12); }
+}

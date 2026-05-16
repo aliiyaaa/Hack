@@ -1,0 +1,191 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 0 8px;
+  width: 100%;
+}
+
+/* ── orb button ── */
+.orb {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.orb:disabled { cursor: not-allowed; opacity: 0.5; }
+
+/* ── concentric rings ── */
+.ring1, .ring2, .ring3 {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+/* ── solid core ── */
+.core {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #e8ff88, #CCFF00 50%, #7acc00);
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 0 24px rgba(204, 255, 0, 0.35),
+    0 0 60px rgba(204, 255, 0, 0.12);
+  transition: transform 0.2s;
+}
+
+.orb:not(:disabled):hover .core {
+  transform: scale(1.05);
+}
+
+/* ══ IDLE ══ */
+.idle .core {
+  animation: breathe 3.2s ease-in-out infinite;
+}
+
+.idle .ring1 {
+  border: 1.5px solid rgba(204, 255, 0, 0.28);
+  animation: ringIdle 3.2s ease-in-out infinite;
+}
+
+.idle .ring2 {
+  border: 1px solid rgba(204, 255, 0, 0.14);
+  animation: ringIdle 3.2s ease-in-out infinite 0.4s;
+}
+
+.idle .ring3 {
+  border: 1px solid rgba(204, 255, 0, 0.06);
+  animation: ringIdle 3.2s ease-in-out infinite 0.8s;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1);    box-shadow: 0 0 24px rgba(204,255,0,0.35), 0 0 60px rgba(204,255,0,0.12); }
+  50%       { transform: scale(1.06); box-shadow: 0 0 36px rgba(204,255,0,0.55), 0 0 80px rgba(204,255,0,0.18); }
+}
+
+@keyframes ringIdle {
+  0%, 100% { transform: scale(1);    opacity: 1; }
+  50%       { transform: scale(1.12); opacity: 0.5; }
+}
+
+/* ══ RECORDING ══ */
+.recording .core {
+  background: radial-gradient(circle at 38% 35%, #ffffff, #CCFF00 40%, #44dd00);
+  animation: coreRecord 0.9s ease-in-out infinite;
+}
+
+.recording .ring1 {
+  border: 2px solid rgba(204, 255, 0, 0.55);
+  animation: ringRecord 0.9s ease-in-out infinite;
+}
+
+.recording .ring2 {
+  border: 1.5px solid rgba(204, 255, 0, 0.28);
+  animation: ringRecord 0.9s ease-in-out infinite 0.18s;
+}
+
+.recording .ring3 {
+  border: 1px solid rgba(204, 255, 0, 0.12);
+  animation: ringRecord 0.9s ease-in-out infinite 0.36s;
+}
+
+@keyframes coreRecord {
+  0%, 100% { transform: scale(1);    box-shadow: 0 0 30px rgba(204,255,0,0.6), 0 0 70px rgba(204,255,0,0.2); }
+  50%       { transform: scale(1.09); box-shadow: 0 0 48px rgba(204,255,0,0.85), 0 0 100px rgba(204,255,0,0.3); }
+}
+
+@keyframes ringRecord {
+  0%   { transform: scale(1);    opacity: 0.9; }
+  60%  { transform: scale(1.22); opacity: 0; }
+  100% { transform: scale(1);    opacity: 0; }
+}
+
+/* ══ PROCESSING ══ */
+.processing .core {
+  background: radial-gradient(circle at 38% 35%, #e8ff88, #CCFF00 50%, #7acc00);
+  opacity: 0.6;
+}
+
+.processing .ring1 {
+  border: 2px solid rgba(204, 255, 0, 0.3);
+  border-top-color: rgba(204, 255, 0, 0.9);
+  animation: spinRing 1s linear infinite;
+}
+
+.processing .ring2 { border: none; }
+.processing .ring3 { border: none; }
+
+@keyframes spinRing {
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: rgba(0,0,0,0.3);
+  animation: spinRing 0.7s linear infinite reverse;
+}
+
+/* ══ SPEAKING ══ */
+.speaking .core {
+  background: radial-gradient(circle at 38% 35%, #ffffff, #aaffaa 40%, #CCFF00 70%, #44aa00);
+  animation: coreSpeaking 0.5s ease-in-out infinite alternate;
+}
+
+.speaking .ring1 {
+  border: 2px solid rgba(204, 255, 0, 0.45);
+  animation: ringSpeaking 0.5s ease-in-out infinite alternate;
+}
+
+.speaking .ring2 {
+  border: 1.5px solid rgba(204, 255, 0, 0.22);
+  animation: ringSpeaking 0.5s ease-in-out infinite alternate 0.12s;
+}
+
+.speaking .ring3 {
+  border: 1px solid rgba(204, 255, 0, 0.1);
+  animation: ringSpeaking 0.5s ease-in-out infinite alternate 0.24s;
+}
+
+@keyframes coreSpeaking {
+  from { transform: scale(0.96); box-shadow: 0 0 24px rgba(204,255,0,0.45), 0 0 55px rgba(204,255,0,0.15); }
+  to   { transform: scale(1.08); box-shadow: 0 0 44px rgba(204,255,0,0.75), 0 0 90px rgba(204,255,0,0.25); }
+}
+
+@keyframes ringSpeaking {
+  from { transform: scale(1);    opacity: 0.7; }
+  to   { transform: scale(1.18); opacity: 0.1; }
+}
+
+/* ── label ── */
+.label {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  opacity: 0.55;
+  transition: opacity 0.3s;
+}
+
+.recording .label,
+.speaking .label {
+  opacity: 1;
+  color: #CCFF00;
+}
